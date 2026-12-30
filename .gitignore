@@ -1,0 +1,20 @@
+# Secrets & Environment Variables
+.env
+*.pem
+*.key
+service-account*.json
+
+# Python & Virtual Environments
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local Data & Docker Volumes
+raw_data/*.jsonl
+raw_data/*.csv
+pgdata/
+.DS_Store
+.env.local
+.env.*.local
