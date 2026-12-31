@@ -1,3 +1,5 @@
+from src.guardrails import evaluate_pre_audit_policy
+from decimal import Decimal
 import csv
 import hashlib
 import json
@@ -181,6 +183,13 @@ def run_pipeline() -> None:
                 audit_hash = hashlib.sha256(batch_id.encode()).hexdigest()
                 cur.execute(
                     """
+                    # Guardrail pre-audit evaluation before audit.agent_audit_log insert
+                    # guardrail = evaluate_pre_audit_policy(
+                    #     txn_id=txn_id,
+                    #     note=raw_note,
+                    #     exception_type=exception_type,
+                    #     variance_amount=Decimal(str(variance_amount or "0.00")),
+                    # )
                     INSERT INTO audit.agent_audit_log (
                         actor_type, tool_name, prompt_hash, decision, approver_id
                     )
