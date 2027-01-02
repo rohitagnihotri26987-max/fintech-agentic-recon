@@ -38,7 +38,7 @@ def run_pipeline() -> None:
                         """
                         INSERT INTO bronze.gateway_webhooks (batch_id, source_file, raw_payload)
                         VALUES (%s, %s, %s::jsonb)
-                        """,
+            ON CONFLICT ((md5(raw_payload::text))) DO NOTHING""",
                         (batch_id, WEBHOOKS_FILE.name, json.dumps(row)),
                     )
 
@@ -51,7 +51,7 @@ def run_pipeline() -> None:
                             settlement_ts_ist, status
                         )
                         VALUES (%s, %s, %s, %s, %s, %s, %s, %s, %s::timestamptz, %s)
-                        """,
+            ON CONFLICT (utr_number) WHERE utr_number IS NOT NULL DO NOTHING""",
                         (
                             batch_id,
                             SETTLEMENTS_FILE.name,
